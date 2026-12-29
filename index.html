@@ -50,7 +50,8 @@ const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.ma
 if (ios) $('android').hidden = true;
 if (android) $('iphone').hidden = true;
 // Desde el ícono se abre la app a pantalla completa, sin la barra del navegador.
-if (puesta) app(); else $('abrir').classList.add('dos');
+// En un computador también abre la app de una vez; la página para instalar es solo para celulares.
+if (puesta || !(ios || android)) app(); else $('abrir').classList.add('dos');
 function app() {
   const url = $('abrir').href;
   document.body.className = 'app';
@@ -71,8 +72,8 @@ function app() {
 }
 // En Android, Chrome permite instalar con un solo toque.
 let pide;
-if (!puesta) addEventListener('beforeinstallprompt', e => { e.preventDefault(); pide = e; $('instalar').hidden = false; });
-if (!puesta) $('instalar').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('instalar').hidden = true; };
+if ($('instalar')) addEventListener('beforeinstallprompt', e => { e.preventDefault(); pide = e; $('instalar').hidden = false; });
+if ($('instalar')) $('instalar').onclick = async () => { if (!pide) return; pide.prompt(); await pide.userChoice; pide = null; $('instalar').hidden = true; };
 </script>
 </body>
 </html>
