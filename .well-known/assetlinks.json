@@ -1,0 +1,1 @@
+[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "android_app", "package_name": "io.github.bsgkids", "sha256_cert_fingerprints": ["C6:05:64:2F:F2:A3:52:F1:1D:45:2C:08:95:B7:AE:61:89:06:87:F4:A0:4A:5D:A1:4E:12:BC:E7:0B:65:40:9A"] } }]
